@@ -110,6 +110,11 @@
     const rnd = rastgele(oyun.tohum);
     const cember = karistir(oyun.isimler.map((_, i) => i), rnd);
     const dedektif = oyun.hak > 0 ? Math.floor(rnd() * n) : -1;
+    let saklaban = -1;
+    if (oyun.saklaban) {
+      saklaban = Math.floor(rnd() * (n - 1));
+      if (saklaban >= dedektif) saklaban++;
+    }
     const havuz = {}, sayac = {};
     SEVIYELER.forEach(s => { havuz[s] = karistir(GOREVLER[s], rnd); });
     const alan = oyun.isimler.map(() => new Set());
@@ -120,7 +125,7 @@
       const seviye = SEVIYELER[(uzaklik - 1) % 3];
       for (let yer = 0; yer < n; yer++) {
         const kim = cember[yer], kime = cember[(yer + uzaklik) % n];
-        if (kim === dedektif) continue;
+        if (kim === dedektif || kim === saklaban) continue;
         let secilen = null;
         for (const g of havuz[seviye]) {
           if (alan[kim].has(g) || hedef[kime].has(g)) continue;
@@ -132,7 +137,7 @@
         gorevler[kim].push({ kime, gorev: secilen, seviye });
       }
     }
-    return { dedektif, gorevler: gorevler.map(l => karistir(l, rnd)) };
+    return { dedektif, saklaban, gorevler: gorevler.map(l => karistir(l, rnd)) };
   }
 
   function ozet(metin) {
@@ -147,12 +152,13 @@
       o.isimler.every(i => typeof i === 'string' && i.trim() && i.length <= 20) &&
       Number.isInteger(o.hedef) && o.hedef >= 1 && o.hedef < n &&
       Number.isInteger(o.hak) && o.hak >= 0 && o.hak <= 10 &&
+      (!o.saklaban || o.hak > 0) &&
       Number.isInteger(o.tohum);
   }
 
   // Sondaki 4 karakter, linkin eksik kopyalanıp kopyalanmadığını anlamaya yarar.
   function kodla(o) {
-    const bayt = new TextEncoder().encode(JSON.stringify([1, o.tohum, o.hedef, o.hak, o.isimler]));
+    const bayt = new TextEncoder().encode(JSON.stringify([2, o.tohum, o.hedef, o.hak, o.isimler, o.saklaban ? 1 : 0]));
     const govde = btoa(String.fromCharCode(...bayt)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return govde + ozet(govde);
   }
@@ -163,8 +169,8 @@
       if (ozet(govde) !== kod.slice(-4)) return null;
       const ham = atob(govde.replace(/-/g, '+').replace(/_/g, '/'));
       const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(ham, c => c.charCodeAt(0))));
-      if (v[0] !== 1 || !Array.isArray(v[4])) return null;
-      const o = { tohum: v[1], hedef: v[2], hak: v[3], isimler: v[4] };
+      if ((v[0] !== 1 && v[0] !== 2) || !Array.isArray(v[4])) return null;
+      const o = { tohum: v[1], hedef: v[2], hak: v[3], isimler: v[4], saklaban: v[5] === 1 };
       return gecerli(o) ? o : null;
     } catch (e) {
       return null;

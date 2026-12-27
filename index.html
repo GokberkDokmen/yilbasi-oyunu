@@ -78,8 +78,8 @@ details li{margin:7px 0}
 <body>
 <main id="ekran"></main>
 <noscript>Oyunun açılması için JavaScript gerekli.</noscript>
-<script src="qrcode.js"></script>
-<script src="oyun.js"></script>
+<script src="qrcode.js?v=2"></script>
+<script src="oyun.js?v=2"></script>
 <script>
 'use strict';
 const ekran = document.getElementById('ekran');
@@ -121,12 +121,17 @@ function kurallar(oyun) {
     'Dedektif tahmininde kişiyi ve görevi söyler. Doğruysa o görev yanar ama oyuncu oyunda kalır.',
     'Listendeki kişilerden biri dedektif olabilir. Ona yaptırdığın görev de sayılır.'
   );
+  if (oyun.saklaban) madde.push(
+    `Bir de şaklaban var. Görevi yoktur ama varmış gibi davranır. Dedektif onu ${kandir(oyun)} kez suçlarsa tek başına kazanır.`,
+    'Dedektif yanıldığında suçladığı kişi sadece "Yanlış" der, şaklaban olup olmadığını söylemez.'
+  );
   return el('details', {}, el('summary', {}, 'Kurallar'), el('ul', {}, ...madde.map(m => el('li', {}, m))));
 }
 const yakala = oyun => Math.min(3, oyun.hak);
+const kandir = oyun => Math.min(2, oyun.hak);
 
 /* Kurulum */
-const kurulum = { kisi: 7, hedef: 4, dedektif: true, hak: 5, isimler: depo.al('caktirma:isimler') || [] };
+const kurulum = { kisi: 7, hedef: 4, dedektif: true, hak: 5, saklaban: true, isimler: depo.al('caktirma:isimler') || [] };
 
 function sayac(ad, aciklama, deger, enAz, enCok, degisti) {
   const cikti = el('output', {}, String(deger));
@@ -162,7 +167,10 @@ function kisiEkrani() {
 
 function ayarEkrani() {
   const hak = sayac('Dedektifin tahmin hakkı', null, kurulum.hak, 1, 10, v => { kurulum.hak = v; });
-  hak.hidden = !kurulum.dedektif;
+  const saklaban = el('label', { className: 'ayar' },
+    el('div', {}, 'Şaklaban olsun', el('small', {}, 'Görevi yok, varmış gibi yapıp dedektifi kandırır')),
+    el('input', { type: 'checkbox', className: 'anahtar', checked: kurulum.saklaban, onchange: e => { kurulum.saklaban = e.target.checked; } }));
+  hak.hidden = saklaban.hidden = !kurulum.dedektif;
   goster(
     el('h2', {}, 'Oyun ayarları'),
     sayac('Kaç görev kazandırsın?', `Her oyuncuya ${kurulum.kisi - 1} görev çıkacak`, kurulum.hedef, 1, kurulum.kisi - 1, v => { kurulum.hedef = v; }),
@@ -170,9 +178,10 @@ function ayarEkrani() {
       el('div', {}, 'Dedektif olsun', el('small', {}, 'Rastgele biri görev yerine tahmin hakkı alır')),
       el('input', { type: 'checkbox', className: 'anahtar', checked: kurulum.dedektif, onchange: e => {
         kurulum.dedektif = e.target.checked;
-        hak.hidden = !kurulum.dedektif;
+        hak.hidden = saklaban.hidden = !kurulum.dedektif;
       } })),
     hak,
+    saklaban,
     dugme('Devam', isimEkrani),
     dugme('Geri', kisiEkrani, 'dugme ikinci')
   );
@@ -200,7 +209,8 @@ function isimEkrani() {
     depo.koy('caktirma:isimler', isimler);
     const kod = kodla({
       tohum: crypto.getRandomValues(new Uint32Array(1))[0],
-      hedef: kurulum.hedef, hak: kurulum.dedektif ? kurulum.hak : 0, isimler
+      hedef: kurulum.hedef, hak: kurulum.dedektif ? kurulum.hak : 0,
+      saklaban: kurulum.dedektif && kurulum.saklaban, isimler
     });
     history.pushState(null, '', '#' + kod);
     paylasEkrani(coz(kod), kod);
@@ -288,7 +298,7 @@ function kartEkrani(oyun, kod, kayit) {
   function acik() {
     kartiKapat = kapali;
     const kart = el('section', { className: 'kart' });
-    const ciz = kayit.ben === dagilim.dedektif ? dedektifKarti : oyuncuKarti;
+    const ciz = kayit.ben === dagilim.dedektif ? dedektifKarti : kayit.ben === dagilim.saklaban ? saklabanKarti : oyuncuKarti;
     ciz(kart);
     alan.replaceChildren(kart, dugme('Kartı kapat', () => { kapali(); window.scrollTo(0, 0); }));
   }
@@ -334,6 +344,7 @@ function kartEkrani(oyun, kod, kayit) {
       el('h2', {}, 'Dedektifsin!'),
       el('p', {}, `Birbirine gizlice görev yaptıranları bul. ${oyun.hak} tahmin hakkın var, ${gereken} doğru tahminle kazanırsın.`),
       el('p', {}, 'Şüphelendiğinde kişiyi ve görevi söyle: "Az önce ona su getirtmen görevdi!" İlk tahmininde kimliğin ortaya çıkar.'),
+      oyun.saklaban ? el('p', {}, `Şaklabana dikkat et! Görevi varmış gibi yapar, onu ${kandir(oyun)} kez suçlarsan o kazanır.`) : null,
       el('p', { className: 'durum' }, `Kalan hak: ${kalan}`),
       el('div', { className: 'tahminler', 'aria-hidden': 'true' }, ...Array.from({ length: oyun.hak }, (_, i) =>
         i < kayit.tahmin.length ? el('i', { className: kayit.tahmin[i] ? 'd' : 'y' }, kayit.tahmin[i] ? '✓' : '✕') : el('i'))),
@@ -341,6 +352,22 @@ function kartEkrani(oyun, kod, kayit) {
       kalan > 0 && dogru < gereken ? el('div', { className: 'sec' },
         dugme('Doğru bildim', () => tahmin(true), ''), dugme('Yanlış bildim', () => tahmin(false), '')) : null,
       kayit.tahmin.length ? el('div', { className: 'sec' }, dugme('Son işareti geri al', () => tahmin(null), '')) : null
+    ].filter(Boolean));
+  }
+
+  function saklabanKarti(kart) {
+    const gereken = kandir(oyun);
+    const sayi = kayit.suclama || 0;
+    const suclama = fark => { kayit.suclama = sayi + fark; kaydet(); saklabanKarti(kart); kart.style.animation = 'none'; };
+    kart.replaceChildren(...[
+      el('h2', {}, 'Şaklabansın!'),
+      el('p', {}, 'Hiç görevin yok ama kimse bunu bilmiyor. Görev yaptırıyormuş gibi davran, şüphe çek, herkesi kandır.'),
+      el('p', {}, `Dedektif seni ${gereken} kez suçlarsa tek başına kazanırsın. Kazanana kadar suçlanınca sadece "Yanlış" de, şaklaban olduğunu belli etme.`),
+      el('p', { className: 'durum' }, `Suçlanma: ${sayi} / ${gereken}`),
+      sayi >= gereken ? el('div', { className: 'zafer' }, el('b', {}, 'Kazandın!'), 'Dedektifi kandırdın. "Ben şaklabanım!" diye duyur.') : null,
+      el('div', { className: 'sec' },
+        sayi < gereken ? dugme('Dedektif beni suçladı', () => suclama(1), '') : null,
+        sayi ? dugme('Geri al', () => suclama(-1), '') : null)
     ].filter(Boolean));
   }
 
