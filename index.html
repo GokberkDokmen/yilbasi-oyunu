@@ -122,13 +122,11 @@ function kurallar(oyun) {
     'Listendeki kişilerden biri dedektif olabilir. Ona yaptırdığın görev de sayılır.'
   );
   if (oyun.saklaban) madde.push(
-    `Bir de şaklaban var. Görevi yoktur ama varmış gibi davranır. Dedektif onu ${kandir(oyun)} kez suçlarsa tek başına kazanır.`,
-    'Dedektif yanıldığında suçladığı kişi sadece "Yanlış" der, şaklaban olup olmadığını söylemez.'
+    'Bir de şaklaban var. Görevi yoktur ama varmış gibi davranır. Dedektif onu bir kez bile suçlarsa oyun biter, şaklaban tek başına kazanır.'
   );
   return el('details', {}, el('summary', {}, 'Kurallar'), el('ul', {}, ...madde.map(m => el('li', {}, m))));
 }
 const yakala = oyun => Math.min(3, oyun.hak);
-const kandir = oyun => Math.min(2, oyun.hak);
 
 /* Kurulum */
 const kurulum = { kisi: 7, hedef: 4, dedektif: true, hak: 5, saklaban: true, isimler: depo.al('caktirma:isimler') || [] };
@@ -344,7 +342,7 @@ function kartEkrani(oyun, kod, kayit) {
       el('h2', {}, 'Dedektifsin!'),
       el('p', {}, `Birbirine gizlice görev yaptıranları bul. ${oyun.hak} tahmin hakkın var, ${gereken} doğru tahminle kazanırsın.`),
       el('p', {}, 'Şüphelendiğinde kişiyi ve görevi söyle: "Az önce ona su getirtmen görevdi!" İlk tahmininde kimliğin ortaya çıkar.'),
-      oyun.saklaban ? el('p', {}, `Şaklabana dikkat et! Görevi varmış gibi yapar, onu ${kandir(oyun)} kez suçlarsan o kazanır.`) : null,
+      oyun.saklaban ? el('p', {}, 'Şaklabana dikkat et! Görevi varmış gibi yapar, onu bir kez bile suçlarsan o kazanır.') : null,
       el('p', { className: 'durum' }, `Kalan hak: ${kalan}`),
       el('div', { className: 'tahminler', 'aria-hidden': 'true' }, ...Array.from({ length: oyun.hak }, (_, i) =>
         i < kayit.tahmin.length ? el('i', { className: kayit.tahmin[i] ? 'd' : 'y' }, kayit.tahmin[i] ? '✓' : '✕') : el('i'))),
@@ -356,19 +354,18 @@ function kartEkrani(oyun, kod, kayit) {
   }
 
   function saklabanKarti(kart) {
-    const gereken = kandir(oyun);
-    const sayi = kayit.suclama || 0;
-    const suclama = fark => { kayit.suclama = sayi + fark; kaydet(); saklabanKarti(kart); kart.style.animation = 'none'; };
-    kart.replaceChildren(...[
+    const suclandi = v => { kayit.suclandi = v; kaydet(); saklabanKarti(kart); kart.style.animation = 'none'; };
+    kart.replaceChildren(
       el('h2', {}, 'Şaklabansın!'),
       el('p', {}, 'Hiç görevin yok ama kimse bunu bilmiyor. Görev yaptırıyormuş gibi davran, şüphe çek, herkesi kandır.'),
-      el('p', {}, `Dedektif seni ${gereken} kez suçlarsa tek başına kazanırsın. Kazanana kadar suçlanınca sadece "Yanlış" de, şaklaban olduğunu belli etme.`),
-      el('p', { className: 'durum' }, `Suçlanma: ${sayi} / ${gereken}`),
-      sayi >= gereken ? el('div', { className: 'zafer' }, el('b', {}, 'Kazandın!'), 'Dedektifi kandırdın. "Ben şaklabanım!" diye duyur.') : null,
-      el('div', { className: 'sec' },
-        sayi < gereken ? dugme('Dedektif beni suçladı', () => suclama(1), '') : null,
-        sayi ? dugme('Geri al', () => suclama(-1), '') : null)
-    ].filter(Boolean));
+      el('p', {}, 'Dedektif seni bir kez bile suçlarsa oyunu tek başına kazanırsın.'),
+      ...(kayit.suclandi ? [
+        el('div', { className: 'zafer' }, el('b', {}, 'Kazandın!'), 'Dedektifi kandırdın. "Ben şaklabanım!" diye duyur.'),
+        el('div', { className: 'sec' }, dugme('Geri al', () => suclandi(false), ''))
+      ] : [
+        el('div', { className: 'sec' }, dugme('Dedektif beni suçladı', () => suclandi(true), ''))
+      ])
+    );
   }
 
   kapali();

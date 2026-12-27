@@ -11,7 +11,7 @@ Yılbaşı gecesi için gizli görev oyunu. 4-15 kişiyle, herkesin kendi telefo
 3. Herkes kendi telefonunda ismini seçip kartını açar.
 4. Oyuncular diğer herkes için birer gizli görev alır ve bunları çaktırmadan yaptırmaya çalışır.
 5. Dedektif görev yerine tahmin hakkı alır. Doğru bildiği görev yanar.
-6. Şaklabanın görevi yoktur ama varmış gibi davranır. Dedektif onu iki kez suçlarsa tek başına kazanır.
+6. Şaklabanın görevi yoktur ama varmış gibi davranır. Dedektif onu bir kez bile suçlarsa tek başına kazanır.
 
 Belirlenen sayıda görevi ilk tamamlayan oyuncu, yeterince görev yakalayan dedektif ya da dedektifi kandıran şaklaban kazanır.
 
