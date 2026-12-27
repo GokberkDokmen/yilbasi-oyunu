@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12352c">
+<meta property="og:title" content="Çaktırma!">
+<meta property="og:description" content="Gizli görevin hazır. Aç, ismini seç, kimseye gösterme.">
+<title>Çaktırma! Yılbaşı oyunu</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤫</text></svg>">
+<style>
+:root{--zemin:#12352c;--koyu:#0b241e;--cizgi:#2f5f52;--kagit:#f7efdc;--murekkep:#2a211b;--soluk:#6d5f51;--kirmizi:#b3261e;--altin:#e9bd5b;--acik:#e8f0e8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--zemin);color:var(--acik);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,.buyuk{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:2.5rem;color:var(--altin)}
+h2{font-size:1.75rem}
+h1:focus,h2:focus{outline:none}
+p{margin:.6em 0}
+.alt{color:#b9cfc5}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--altin);outline-offset:2px}
+.dugme{display:block;width:100%;min-height:54px;margin-top:12px;padding:12px 18px;border:0;border-radius:12px;background:var(--altin);color:#2b1d00;font-weight:700}
+.dugme.ikinci{background:transparent;color:var(--acik);border:1.5px solid var(--cizgi)}
+.metin{background:none;border:0;color:#b9cfc5;text-decoration:underline;padding:12px 4px;min-height:44px}
+.ayar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.ayar small{display:block;color:#b9cfc5}
+.sayi{display:flex;align-items:center;gap:6px;flex:none}
+.sayi button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--cizgi);background:var(--koyu);color:var(--acik);font-size:1.4rem;line-height:1}
+.sayi button:disabled{opacity:.35}
+.sayi output{min-width:2ch;text-align:center;font:700 1.5rem Georgia,serif}
+.anahtar{width:26px;height:26px;accent-color:var(--altin);flex:none}
+.isim{display:flex;align-items:center;gap:12px;margin-top:10px}
+.isim span{width:1.6em;text-align:right;color:#b9cfc5}
+.isim input{flex:1;min-width:0;height:50px;border-radius:10px;border:1.5px solid var(--cizgi);background:var(--koyu);color:var(--acik);padding:0 14px}
+.hata{color:#ffc2b8;font-weight:600;min-height:1.5em}
+.qr{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:18px auto}
+.qr svg{display:block;width:100%;height:auto}
+.kisiler{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.kisiler button{min-height:60px;border-radius:12px;border:1.5px solid var(--cizgi);background:var(--koyu);color:var(--acik);font-weight:600;padding:8px;overflow-wrap:anywhere}
+.kapali{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:400px;margin-top:18px;border:10px solid var(--kagit);border-radius:20px;color:var(--kagit);background:repeating-linear-gradient(45deg,#a3221b 0 14px,#b3261e 14px 28px);text-align:center;padding:20px}
+.kapali .buyuk{font-size:2rem;overflow-wrap:anywhere}
+.kapali .im{font-size:3.4rem;line-height:1}
+.kart{margin-top:18px;border-radius:20px;background:var(--kagit);color:var(--murekkep);padding:20px 18px;animation:ac .28s ease-out}
+@keyframes ac{from{transform:rotateY(70deg);opacity:.2}to{transform:none;opacity:1}}
+.kart h2{color:var(--kirmizi);overflow-wrap:anywhere}
+.kart p{color:var(--soluk)}
+.gorev{padding:13px 0;border-top:1px solid #dccfb4}
+.gorev .kime{font-weight:700;color:var(--kirmizi);overflow-wrap:anywhere}
+.gorev .ne{font-size:1.08rem}
+.gorev.yapildi .ne{text-decoration:line-through;color:var(--soluk)}
+.gorev.yandi{opacity:.6}
+.gorev.yandi .ne{text-decoration:line-through}
+.sec{display:flex;gap:8px;margin-top:8px}
+.sec button{flex:1;min-height:44px;border-radius:9px;border:1.5px solid #bfae8f;background:transparent;color:var(--murekkep);font-size:.95rem}
+.sec button[aria-pressed=true]{background:#1f5c46;border-color:#1f5c46;color:#fff;font-weight:700}
+.sec button.yan[aria-pressed=true]{background:var(--kirmizi);border-color:var(--kirmizi)}
+.durum{font:700 1.15rem Georgia,serif;color:var(--murekkep)!important}
+.zafer{background:#1f5c46;color:#fff;border-radius:12px;padding:14px;margin:12px 0}
+.zafer.kotu{background:#5a4a3d}
+.zafer b{display:block;font:700 1.35rem Georgia,serif}
+.tahminler{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tahminler i{width:42px;height:42px;border-radius:50%;border:2px dashed #bfae8f;display:grid;place-items:center;font-style:normal;font-weight:700}
+.tahminler i.d{background:#1f5c46;color:#fff;border:0}
+.tahminler i.y{background:var(--kirmizi);color:#fff;border:0}
+details{margin-top:18px;border:1.5px solid var(--cizgi);border-radius:12px;padding:0 16px}
+summary{min-height:50px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details ul{margin:0 0 14px;padding-left:20px}
+details li{margin:7px 0}
+@media (prefers-reduced-motion:reduce){.kart{animation:none}}
+</style>
+</head>
+<body>
+<main id="ekran"></main>
+<noscript>Oyunun açılması için JavaScript gerekli.</noscript>
+<script src="qrcode.js"></script>
+<script src="oyun.js"></script>
+<script>
+'use strict';
+const ekran = document.getElementById('ekran');
+const { EN_AZ, EN_COK, dagit, kodla, coz } = Oyun;
+
+const bellek = {};
+const depo = {
+  al(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return bellek[k] ?? null; } },
+  koy(k, v) { bellek[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function el(etiket, ozellik, ...cocuklar) {
+  const e = document.createElement(etiket);
+  for (const [k, v] of Object.entries(ozellik || {})) {
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k in e && k !== 'list') e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...cocuklar.filter(c => c !== null && c !== undefined));
+  return e;
+}
+const dugme = (yazi, onclick, sinif = 'dugme') => el('button', { type: 'button', className: sinif, onclick }, yazi);
+
+function goster(...parcalar) {
+  ekran.replaceChildren(...parcalar.filter(Boolean));
+  window.scrollTo(0, 0);
+  const baslik = ekran.querySelector('h1,h2');
+  if (baslik) { baslik.tabIndex = -1; baslik.focus({ preventScroll: true }); }
+}
+
+function kurallar(oyun) {
+  const madde = [
+    `Listendeki kişilere görevlerini çaktırmadan yaptır. ${oyun.hedef} görevi ilk tamamlayan kazanır.`,
+    'Görevi doğrudan isteyebilirsin ama bunun bir görev olduğunu söyleyemezsin.',
+    'Bitirince "Bitirdim!" de ve yaptırdığın görevleri oku. Hedeflerin doğrularsa kazandın.'
+  ];
+  if (oyun.hak) madde.push(
+    `Aranızda gizli bir dedektif var. ${oyun.hak} tahmin hakkı var ve ${yakala(oyun)} doğru tahminle kazanır.`,
+    'Dedektif tahmininde kişiyi ve görevi söyler. Doğruysa o görev yanar ama oyuncu oyunda kalır.',
+    'Listendeki kişilerden biri dedektif olabilir. Ona yaptırdığın görev de sayılır.'
+  );
+  return el('details', {}, el('summary', {}, 'Kurallar'), el('ul', {}, ...madde.map(m => el('li', {}, m))));
+}
+const yakala = oyun => Math.min(3, oyun.hak);
+
+/* Kurulum */
+const kurulum = { kisi: 7, hedef: 4, dedektif: true, hak: 5, isimler: depo.al('caktirma:isimler') || [] };
+
+function sayac(ad, aciklama, deger, enAz, enCok, degisti) {
+  const cikti = el('output', {}, String(deger));
+  const eksi = dugme('−', () => yaz(deger - 1), '');
+  const arti = dugme('+', () => yaz(deger + 1), '');
+  eksi.setAttribute('aria-label', ad + ': azalt');
+  arti.setAttribute('aria-label', ad + ': artır');
+  function yaz(v) {
+    deger = Math.max(enAz, Math.min(enCok, v));
+    cikti.textContent = deger;
+    eksi.disabled = deger <= enAz;
+    arti.disabled = deger >= enCok;
+    degisti(deger);
+  }
+  eksi.disabled = deger <= enAz;
+  arti.disabled = deger >= enCok;
+  return el('div', { className: 'ayar' },
+    el('div', {}, ad, aciklama ? el('small', {}, aciklama) : null),
+    el('div', { className: 'sayi' }, eksi, cikti, arti));
+}
+
+function kisiEkrani() {
+  goster(
+    el('h1', {}, 'Çaktırma!'),
+    el('p', { className: 'alt' }, 'Herkese gizli görevler çıkar. Gece boyunca birbirinize çaktırmadan yaptırın.'),
+    sayac('Kaç kişisiniz?', `${EN_AZ} ile ${EN_COK} kişi arası`, kurulum.kisi, EN_AZ, EN_COK, v => {
+      kurulum.kisi = v;
+      kurulum.hedef = Math.ceil((v - 1) * 0.6);
+    }),
+    dugme('Devam', ayarEkrani)
+  );
+}
+
+function ayarEkrani() {
+  const hak = sayac('Dedektifin tahmin hakkı', null, kurulum.hak, 1, 10, v => { kurulum.hak = v; });
+  hak.hidden = !kurulum.dedektif;
+  goster(
+    el('h2', {}, 'Oyun ayarları'),
+    sayac('Kaç görev kazandırsın?', `Her oyuncuya ${kurulum.kisi - 1} görev çıkacak`, kurulum.hedef, 1, kurulum.kisi - 1, v => { kurulum.hedef = v; }),
+    el('label', { className: 'ayar' },
+      el('div', {}, 'Dedektif olsun', el('small', {}, 'Rastgele biri görev yerine tahmin hakkı alır')),
+      el('input', { type: 'checkbox', className: 'anahtar', checked: kurulum.dedektif, onchange: e => {
+        kurulum.dedektif = e.target.checked;
+        hak.hidden = !kurulum.dedektif;
+      } })),
+    hak,
+    dugme('Devam', isimEkrani),
+    dugme('Geri', kisiEkrani, 'dugme ikinci')
+  );
+}
+
+function isimEkrani() {
+  const hata = el('p', { className: 'hata', role: 'alert' });
+  const kutular = Array.from({ length: kurulum.kisi }, (_, i) => el('input', {
+    type: 'text', maxLength: 20, autocomplete: 'off', value: kurulum.isimler[i] || '',
+    'aria-label': `${i + 1}. oyuncunun ismi`, placeholder: 'İsim', enterKeyHint: i < kurulum.kisi - 1 ? 'next' : 'done',
+    oninput: e => { kurulum.isimler[i] = e.target.value; },
+    onkeydown: e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (kutular[i + 1]) kutular[i + 1].focus(); else kur();
+    }
+  }));
+  function kur() {
+    const isimler = kutular.map(k => k.value.trim().replace(/\s+/g, ' '));
+    const bos = isimler.findIndex(i => !i);
+    if (bos >= 0) { hata.textContent = `${bos + 1}. ismi yaz.`; kutular[bos].focus(); return; }
+    const kucuk = isimler.map(i => i.toLocaleLowerCase('tr'));
+    const ayni = kucuk.findIndex((i, s) => kucuk.indexOf(i) !== s);
+    if (ayni >= 0) { hata.textContent = `İki tane "${isimler[ayni]}" var. Birini değiştir.`; kutular[ayni].focus(); return; }
+    depo.koy('caktirma:isimler', isimler);
+    const kod = kodla({
+      tohum: crypto.getRandomValues(new Uint32Array(1))[0],
+      hedef: kurulum.hedef, hak: kurulum.dedektif ? kurulum.hak : 0, isimler
+    });
+    history.pushState(null, '', '#' + kod);
+    paylasEkrani(coz(kod), kod);
+  }
+  goster(
+    el('h2', {}, 'Kimler oynuyor?'),
+    ...kutular.map((k, i) => el('div', { className: 'isim' }, el('span', {}, `${i + 1}.`), k)),
+    hata,
+    dugme('Oyunu oluştur', kur),
+    dugme('Geri', ayarEkrani, 'dugme ikinci')
+  );
+}
+
+/* Paylaşma */
+function paylasEkrani(oyun, kod) {
+  const link = location.href.split('#')[0] + '#' + kod;
+  const qr = qrcode(0, 'L');
+  qr.addData(link);
+  qr.make();
+  const kutu = el('div', { className: 'qr', role: 'img', 'aria-label': 'Oyun linkinin QR kodu' });
+  kutu.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  const bilgi = el('p', { className: 'hata', role: 'status' });
+  const linkKutusu = el('input', { type: 'text', readOnly: true, value: link, 'aria-label': 'Oyun linki', onfocus: e => e.target.select() });
+  async function kopyala() {
+    try { await navigator.clipboard.writeText(link); bilgi.textContent = 'Link kopyalandı.'; }
+    catch (e) { linkKutusu.focus(); bilgi.textContent = 'Kopyalanamadı. Yukarıdaki linke basılı tutup kopyala.'; }
+  }
+  goster(
+    el('h2', {}, 'Oyun hazır'),
+    el('p', { className: 'alt' }, 'Linki gruba at ya da QR kodu okutun. Herkes kendi telefonunda ismini seçsin.'),
+    kutu,
+    el('div', { className: 'isim' }, linkKutusu),
+    bilgi,
+    navigator.share ? dugme('Linki paylaş', () => navigator.share({ title: 'Çaktırma!', text: 'Gizli görevin hazır, ismini seç:', url: link }).catch(() => {})) : null,
+    dugme('Linki kopyala', kopyala, navigator.share ? 'dugme ikinci' : 'dugme'),
+    dugme('Kendi kartıma geç', () => oyunEkrani(oyun, kod), 'dugme ikinci')
+  );
+}
+
+/* Oyuncu */
+function oyunEkrani(oyun, kod) {
+  const kayit = depo.al('caktirma:' + kod);
+  if (kayit && Number.isInteger(kayit.ben) && oyun.isimler[kayit.ben]) kartEkrani(oyun, kod, kayit);
+  else kimsinEkrani(oyun, kod);
+}
+
+function kimsinEkrani(oyun, kod) {
+  goster(
+    el('h1', {}, 'Çaktırma!'),
+    el('p', {}, 'Sen kimsin?'),
+    el('div', { className: 'kisiler' }, ...oyun.isimler.map((isim, i) => dugme(isim, () => onayEkrani(oyun, kod, i), ''))),
+    kurallar(oyun)
+  );
+}
+
+function onayEkrani(oyun, kod, ben) {
+  goster(
+    el('h2', {}, `Sen ${oyun.isimler[ben]}, değil mi?`),
+    el('p', { className: 'alt' }, 'Onayladıktan sonra bu telefonda isim değiştiremezsin.'),
+    dugme('Evet, benim', () => {
+      const kayit = { ben, durum: {}, tahmin: [] };
+      depo.koy('caktirma:' + kod, kayit);
+      kartEkrani(oyun, kod, kayit);
+    }),
+    dugme('Hayır, geri dön', () => kimsinEkrani(oyun, kod), 'dugme ikinci')
+  );
+}
+
+let kartiKapat = null;
+document.addEventListener('visibilitychange', () => { if (document.hidden && kartiKapat) kartiKapat(); });
+
+function kartEkrani(oyun, kod, kayit) {
+  const dagilim = dagit(oyun);
+  const isim = oyun.isimler[kayit.ben];
+  const alan = el('div');
+  const kaydet = () => depo.koy('caktirma:' + kod, kayit);
+
+  function kapali() {
+    kartiKapat = null;
+    alan.replaceChildren(el('button', { type: 'button', className: 'kapali', onclick: acik },
+      el('span', { className: 'im', 'aria-hidden': 'true' }, '🤫'),
+      el('span', { className: 'buyuk' }, isim),
+      el('span', {}, 'Kimse bakmıyorsa dokun')));
+  }
+  function acik() {
+    kartiKapat = kapali;
+    const kart = el('section', { className: 'kart' });
+    const ciz = kayit.ben === dagilim.dedektif ? dedektifKarti : oyuncuKarti;
+    ciz(kart);
+    alan.replaceChildren(kart, dugme('Kartı kapat', () => { kapali(); window.scrollTo(0, 0); }));
+  }
+
+  function oyuncuKarti(kart) {
+    const gorevler = dagilim.gorevler[kayit.ben];
+    const yapilan = gorevler.filter(g => kayit.durum[g.kime] === 'yapildi').length;
+    const yanan = gorevler.filter(g => kayit.durum[g.kime] === 'yandi').length;
+    const isaretle = (g, durum) => {
+      kayit.durum[g.kime] = kayit.durum[g.kime] === durum ? undefined : durum;
+      kaydet();
+      oyuncuKarti(kart);
+      kart.style.animation = 'none';
+      kart.querySelector(`[data-dugme="${g.kime}-${durum}"]`).focus({ preventScroll: true });
+    };
+    const sec = (g, durum, yazi, sinif) => el('button', {
+      type: 'button', className: sinif, 'aria-pressed': String(kayit.durum[g.kime] === durum),
+      'aria-label': `${oyun.isimler[g.kime]}: ${yazi}`, 'data-dugme': `${g.kime}-${durum}`, onclick: () => isaretle(g, durum)
+    }, yazi);
+    let mesaj = null;
+    if (yapilan >= oyun.hedef) mesaj = el('div', { className: 'zafer' }, el('b', {}, 'Tamamladın!'), '"Bitirdim!" de ve görevlerini oku.');
+    else if (gorevler.length - yanan < oyun.hedef) mesaj = el('div', { className: 'zafer kotu' }, el('b', {}, 'Çok görevin yandı'), 'Artık kazanamazsın ama dedektifi şaşırtabilirsin.');
+    kart.replaceChildren(...[
+      el('h2', {}, 'Gizli görevlerin'),
+      el('p', { className: 'durum' }, `${yapilan} / ${oyun.hedef} tamamlandı`),
+      mesaj,
+      ...gorevler.map(g => el('div', { className: 'gorev ' + (kayit.durum[g.kime] || '') },
+        el('div', { className: 'kime' }, oyun.isimler[g.kime]),
+        el('div', { className: 'ne' }, g.gorev),
+        el('div', { className: 'sec' }, sec(g, 'yapildi', 'Yaptırdım', ''), oyun.hak ? sec(g, 'yandi', 'Yandı', 'yan') : null)))
+    ].filter(Boolean));
+  }
+
+  function dedektifKarti(kart) {
+    const dogru = kayit.tahmin.filter(Boolean).length;
+    const kalan = oyun.hak - kayit.tahmin.length;
+    const gereken = yakala(oyun);
+    const tahmin = v => { v === null ? kayit.tahmin.pop() : kayit.tahmin.push(v); kaydet(); dedektifKarti(kart); kart.style.animation = 'none'; };
+    let mesaj = null;
+    if (dogru >= gereken) mesaj = el('div', { className: 'zafer' }, el('b', {}, 'Kazandın!'), `${gereken} görevi yakaladın. Herkese duyur.`);
+    else if (dogru + kalan < gereken) mesaj = el('div', { className: 'zafer kotu' }, el('b', {}, 'Hakların yetmiyor'), 'Bu gece görevciler kurtuldu.');
+    kart.replaceChildren(...[
+      el('h2', {}, 'Dedektifsin!'),
+      el('p', {}, `Birbirine gizlice görev yaptıranları bul. ${oyun.hak} tahmin hakkın var, ${gereken} doğru tahminle kazanırsın.`),
+      el('p', {}, 'Şüphelendiğinde kişiyi ve görevi söyle: "Az önce ona su getirtmen görevdi!" İlk tahmininde kimliğin ortaya çıkar.'),
+      el('p', { className: 'durum' }, `Kalan hak: ${kalan}`),
+      el('div', { className: 'tahminler', 'aria-hidden': 'true' }, ...Array.from({ length: oyun.hak }, (_, i) =>
+        i < kayit.tahmin.length ? el('i', { className: kayit.tahmin[i] ? 'd' : 'y' }, kayit.tahmin[i] ? '✓' : '✕') : el('i'))),
+      mesaj,
+      kalan > 0 && dogru < gereken ? el('div', { className: 'sec' },
+        dugme('Doğru bildim', () => tahmin(true), ''), dugme('Yanlış bildim', () => tahmin(false), '')) : null,
+      kayit.tahmin.length ? el('div', { className: 'sec' }, dugme('Son işareti geri al', () => tahmin(null), '')) : null
+    ].filter(Boolean));
+  }
+
+  kapali();
+  goster(
+    el('h1', {}, 'Çaktırma!'),
+    alan,
+    kurallar(oyun),
+    dugme('Linki tekrar paylaş', () => { kartiKapat = null; paylasEkrani(oyun, kod); }, 'metin')
+  );
+}
+
+function baslat() {
+  kartiKapat = null;
+  const kod = location.hash.slice(1);
+  if (!kod) return kisiEkrani();
+  const oyun = coz(kod);
+  if (oyun) return oyunEkrani(oyun, kod);
+  goster(
+    el('h2', {}, 'Bu link eksik ya da bozuk'),
+    el('p', { className: 'alt' }, 'Linkin tamamını kopyalayıp yeniden dene ya da oyunu kurandan tekrar iste.'),
+    dugme('Yeni oyun kur', () => { location.hash = ''; }, 'dugme ikinci')
+  );
+}
+window.addEventListener('hashchange', baslat);
+window.addEventListener('popstate', baslat);
+baslat();
+</script>
+</body>
+</html>
