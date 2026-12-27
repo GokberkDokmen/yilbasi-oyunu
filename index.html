@@ -79,11 +79,11 @@ details li{margin:7px 0}
 <main id="ekran"></main>
 <noscript>Oyunun açılması için JavaScript gerekli.</noscript>
 <script src="qrcode.js?v=2"></script>
-<script src="oyun.js?v=3"></script>
+<script src="oyun.js?v=4"></script>
 <script>
 'use strict';
 const ekran = document.getElementById('ekran');
-const { EN_AZ, EN_COK, dagit, kodla, coz } = Oyun;
+const { EN_AZ, EN_COK, enAzHedef, dagit, kodla, coz } = Oyun;
 
 const bellek = {};
 const depo = {
@@ -171,7 +171,7 @@ function ayarEkrani() {
   hak.hidden = saklaban.hidden = !kurulum.dedektif;
   goster(
     el('h2', {}, 'Oyun ayarları'),
-    sayac('Kaç görev kazandırsın?', `Her oyuncuya ${kurulum.kisi - 1} görev çıkacak`, kurulum.hedef, 1, kurulum.kisi - 1, v => { kurulum.hedef = v; }),
+    sayac('Kaç görev kazandırsın?', `Herkese ${kurulum.kisi - 1} görev çıkar. En az ${enAzHedef(kurulum.kisi)} seçilir ki kazanmak için zor görev de gereksin.`, kurulum.hedef, enAzHedef(kurulum.kisi), kurulum.kisi - 1, v => { kurulum.hedef = v; }),
     el('label', { className: 'ayar' },
       el('div', {}, 'Dedektif olsun', el('small', {}, 'Rastgele biri görev yerine tahmin hakkı alır')),
       el('input', { type: 'checkbox', className: 'anahtar', checked: kurulum.dedektif, onchange: e => {

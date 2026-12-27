@@ -3,7 +3,7 @@
 
   const GOREVLER = {
     // Yılbaşı gecesinde kimsenin dikkatini çekmeyecek görevler
-    dogal: [
+    kolay: [
       'Sana su getirsin',
       'Sana peçete uzatsın',
       'İçeceğini tazelesin',
@@ -62,7 +62,7 @@
       'Sana sarılsın'
     ],
     // Evde yapılabilen ama görev olduğunu belli edebilecek işler
-    belli: [
+    zor: [
       'Bir şarkının en az bir cümlesini yüksek sesle söylesin',
       'Ayağa kalkıp kısa bir yılbaşı konuşması yapsın',
       'Seninle dans etsin',
@@ -86,10 +86,29 @@
       'Senden özür dilesin',
       'Seninle taş kâğıt makas oynasın',
       'Herkese birden "Mutlu yıllar!" diye bağırsın',
-      'Senin bir eşyanı üstüne taksın ya da giysin'
+      'Senin bir eşyanı üstüne taksın ya da giysin',
+      'Bir sandalyenin ya da masanın etrafında tur atsın',
+      'Beş kez çömelip kalksın',
+      'Robot gibi yürüsün ya da konuşsun',
+      'Bir ünlünün ya da tanıdığınız birinin taklidini yapsın',
+      'Ortamı spiker gibi anlatsın',
+      'Sana omuz masajı yapsın',
+      'Elindeki bir şeyi mikrofon gibi kullansın',
+      'Halay çeksin ya da göbek atsın',
+      'Kulağına fısıldayarak bir sır versin',
+      'Eline bir şey çizmene ya da yazmana izin versin',
+      'Kendi burnuna dokunsun',
+      'Yere otursun',
+      'Yabancı bir dilde cümle kursun',
+      'Alfabeyi baştan sona saysın',
+      'Sana bir lokmayı kendi eliyle yedirsin',
+      'Evdeki bir eşyayı reklam yapar gibi övsün'
     ]
   };
-  const BELLI_ORANI = 0.3;
+  // Görevlerin yarısı kolay, yarısı zor. Sayı tekse fazla olan zordur.
+  const kolaySayisi = n => Math.floor((n - 1) / 2);
+  // Sadece kolay görevlerle kazanılamasın diye en düşük hedef.
+  const enAzHedef = n => kolaySayisi(n) + 1;
   const EN_AZ = 4, EN_COK = 15;
 
   function rastgele(tohum) {
@@ -112,7 +131,7 @@
   }
 
   // Oyuncular gizli bir çembere dizilir. Çemberdeki uzaklık görevin türünü
-  // belirler; böylece herkes aynı sayıda doğal ve belli eden görev alır ve bunların hedefi olur.
+  // belirler; böylece herkes aynı sayıda kolay ve zor görev alır ve bunların hedefi olur.
   function dagit(oyun) {
     const n = oyun.isimler.length;
     const rnd = rastgele(oyun.tohum);
@@ -129,9 +148,8 @@
     const hedef = oyun.isimler.map(() => new Set());
     const gorevler = oyun.isimler.map(() => []);
 
-    const belliSayisi = Math.round((n - 1) * BELLI_ORANI);
     for (let uzaklik = 1; uzaklik < n; uzaklik++) {
-      const seviye = uzaklik <= belliSayisi ? 'belli' : 'dogal';
+      const seviye = uzaklik <= kolaySayisi(n) ? 'kolay' : 'zor';
       for (let yer = 0; yer < n; yer++) {
         const kim = cember[yer], kime = cember[(yer + uzaklik) % n];
         if (kim === dedektif || kim === saklaban) continue;
@@ -186,7 +204,7 @@
     }
   }
 
-  const disari = { GOREVLER, EN_AZ, EN_COK, dagit, kodla, coz };
+  const disari = { GOREVLER, EN_AZ, EN_COK, enAzHedef, dagit, kodla, coz };
   if (typeof module !== 'undefined' && module.exports) module.exports = disari;
   else kok.Oyun = disari;
 })(this);
