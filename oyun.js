@@ -2,86 +2,94 @@
   'use strict';
 
   const GOREVLER = {
-    kolay: [
+    // Yılbaşı gecesinde kimsenin dikkatini çekmeyecek görevler
+    dogal: [
       'Sana su getirsin',
       'Sana peçete uzatsın',
-      'Sana saati söylesin',
-      'Seninle bardak tokuştursun',
+      'İçeceğini tazelesin',
       'Tabağına yiyecek bir şey koysun',
-      'Seninle çak yapsın',
-      'Sana telefonundan bir fotoğraf göstersin',
+      'Sana çerez uzatsın',
+      'Seninle bardak tokuştursun',
+      'Sana saati söylesin',
+      'Sana gece yarısına ne kadar kaldığını söylesin',
+      'Senin fotoğrafını çeksin',
+      'Seninle selfie çeksin',
+      'Sana 2027 hedefini söylesin',
+      'Sana 2026\'daki en güzel anını anlatsın',
+      'Sana eski bir yılbaşı anısını anlatsın',
+      'Senin istediğin şarkıyı açsın',
       'Sana bir şarkı önersin',
       'Sana bir film ya da dizi önersin',
-      'Senin için bir kapıyı açsın ya da kapatsın',
-      'Sana bugün ne yediğini anlatsın',
       'Kıyafetine iltifat etsin',
-      'Sana telefonunun şarjının yüzde kaç olduğunu söylesin',
-      'Yerdeki bir şeyi senin için alsın',
-      'Sana burcunu söylesin',
-      'Senin için içeceğini tazelesin',
-      'Sana yarın ne yapacağını anlatsın',
-      'Senin fotoğrafını çeksin',
-      'Çalan şarkıyı senin isteğinle değiştirsin',
-      'Sana en sevdiği yemeği söylesin',
+      'Sana telefonundan bir fotoğraf ya da video göstersin',
       'Senin verdiğin bir şeyin tadına baksın',
-      'Sana kaç saat uyuduğunu söylesin',
-      'Bir eşyanı senin için tutsun',
-      'Sana "teşekkür ederim" desin'
-    ],
-    orta: [
-      'Sana bir çocukluk anısını anlatsın',
-      'Seninle selfie çeksin',
-      'Sana bir fıkra anlatsın',
+      'Sana bir yemeğin nasıl yapıldığını anlatsın',
+      'Sana mutfaktan bir şey getirsin',
+      'Sana masadan tuz, sos ya da ekmek uzatsın',
+      'Boş bir tabağı ya da bardağı mutfağa götürsün',
       'Seninle yer değiştirsin',
-      'Sana 2027 hedefini söylesin',
-      'Sana ilk aşkından bahsetsin',
-      'Senin için internetten bir şey araştırsın',
-      'Seninle bir konuda iddiaya girsin',
-      'Sana en utandığı anı anlatsın',
-      'Ayağa kalkıp sana bir şey göstersin',
-      'Sana sarılsın',
-      'Sana bir yemek tarifi anlatsın',
-      'Seninle taş kâğıt makas oynasın',
-      'Birinin taklidini yapsın',
-      'Sana gördüğü tuhaf bir rüyayı anlatsın',
-      'Ayakkabı numarasını söylesin',
-      'Sana en son kime mesaj attığını söylesin',
-      'Senin bir eşyanı üstüne taksın ya da giysin',
+      'Sana telefonunun şarjının yüzde kaç olduğunu söylesin',
+      'Sana şarj aleti versin ya da bulsun',
       'Pencereden dışarı baksın',
-      'Sana bir kelimenin nasıl yazıldığını harf harf söylesin',
-      'Avucunu açıp sana göstersin',
-      'Sana öğretmenlerinden birini anlatsın',
-      'Seninle aynı anda aynı kelimeyi söylesin',
-      'Sana en sevmediği huyunu söylesin'
+      'Bir ışığı açsın ya da kapatsın',
+      'Müziğin ya da televizyonun sesini açsın ya da kıssın',
+      'Bir kapıyı ya da pencereyi açsın ya da kapatsın',
+      'Sana bir çocukluk anısını anlatsın',
+      'Sana yarın ne yapacağını anlatsın',
+      'Sana burcunu söylesin',
+      'Sana yeni yılda gitmek istediği yeri söylesin',
+      'Sana piyango çıksa ne yapacağını anlatsın',
+      'Sana en son ne izlediğini söylesin',
+      'Sana başına gelen komik bir olayı anlatsın',
+      'Bir eşyanı senin için tutsun',
+      'Senin için internetten bir şeye baksın',
+      'Sana meyve soysun ya da dilimlesin',
+      'Sana çay ya da kahve getirsin',
+      'Seninle çak yapsın',
+      'Sana "mutlu yıllar" desin',
+      'Sana aldığı en güzel hediyeyi anlatsın',
+      'Seninle kart, tombala ya da başka bir oyun oynasın',
+      'Sana en sevdiği yemeği söylesin',
+      'Sana bu yıl aldığı en iyi şeyi söylesin',
+      'Yere düşürdüğün bir şeyi alsın',
+      'Sana üstündeki bir şeyi nereden aldığını söylesin',
+      'Seninle birlikte mutfağa gitsin',
+      'Sana bugün kaçta uyandığını söylesin',
+      'Grup fotoğrafı için insanları toplasın',
+      'Sana işinden ya da okulundan bir şey anlatsın',
+      'Sana telefonundan bir fotoğraf göndersin',
+      'Sana "teşekkür ederim" desin',
+      'Sana sarılsın'
     ],
-    zor: [
+    // Evde yapılabilen ama görev olduğunu belli edebilecek işler
+    belli: [
       'Bir şarkının en az bir cümlesini yüksek sesle söylesin',
-      'Ayağa kalkıp kadeh kaldırsın',
+      'Ayağa kalkıp kısa bir yılbaşı konuşması yapsın',
       'Seninle dans etsin',
       'Bir hayvan sesi çıkarsın',
-      'Yanındayken birini telefonla arasın',
-      'Tek ayak üstünde dursun',
+      'Yanındayken birini arayıp yeni yılını kutlasın',
       '10\'dan geriye yüksek sesle saysın',
-      'Sana "haklısın" desin, hem de iki kez',
+      'Sana iki kez "haklısın" desin',
       'Bir tekerleme söylesin',
       'Üstündeki bir şeyi ters giysin ya da taksın',
-      'Şınav çeksin ya da çömelip kalksın',
       'Sana bir şiirden dize okusun',
       'Gözlerini kapatıp en az 5 saniye beklesin',
       'Herkesin duyacağı şekilde seni övsün',
       'Alkış başlatsın',
-      'Seninle parmak güreşi ya da bilek güreşi yapsın',
-      'Yabancı bir dilde cümle kursun',
-      'Burnuna dokunsun',
+      'Seninle bilek güreşi yapsın',
       'Bir dizi ya da film repliğini canlandırsın',
-      'Sana masaj yapsın ya da omzunu ovsun',
+      'Noel Baba taklidi yapsın',
       'Kendi etrafında bir tur dönsün',
-      'Eline bir şey çizmene ya da yazmana izin versin',
+      'Başına peçete, yastık ya da başka bir ev eşyası koysun',
       'Hiç konuşmadan sana bir şeyi elleriyle anlatsın',
-      'Senden özür dilesin'
+      'Tek ayak üstünde dursun',
+      'Senden özür dilesin',
+      'Seninle taş kâğıt makas oynasın',
+      'Herkese birden "Mutlu yıllar!" diye bağırsın',
+      'Senin bir eşyanı üstüne taksın ya da giysin'
     ]
   };
-  const SEVIYELER = ['kolay', 'orta', 'zor'];
+  const BELLI_ORANI = 0.3;
   const EN_AZ = 4, EN_COK = 15;
 
   function rastgele(tohum) {
@@ -103,8 +111,8 @@
     return d;
   }
 
-  // Oyuncular gizli bir çembere dizilir. Çemberdeki uzaklık görevin zorluğunu
-  // belirler; böylece herkes aynı sayıda kolay, orta ve zor görev hem alır hem de hedefi olur.
+  // Oyuncular gizli bir çembere dizilir. Çemberdeki uzaklık görevin türünü
+  // belirler; böylece herkes aynı sayıda doğal ve belli eden görev alır ve bunların hedefi olur.
   function dagit(oyun) {
     const n = oyun.isimler.length;
     const rnd = rastgele(oyun.tohum);
@@ -116,13 +124,14 @@
       if (saklaban >= dedektif) saklaban++;
     }
     const havuz = {}, sayac = {};
-    SEVIYELER.forEach(s => { havuz[s] = karistir(GOREVLER[s], rnd); });
+    Object.keys(GOREVLER).forEach(s => { havuz[s] = karistir(GOREVLER[s], rnd); });
     const alan = oyun.isimler.map(() => new Set());
     const hedef = oyun.isimler.map(() => new Set());
     const gorevler = oyun.isimler.map(() => []);
 
+    const belliSayisi = Math.round((n - 1) * BELLI_ORANI);
     for (let uzaklik = 1; uzaklik < n; uzaklik++) {
-      const seviye = SEVIYELER[(uzaklik - 1) % 3];
+      const seviye = uzaklik <= belliSayisi ? 'belli' : 'dogal';
       for (let yer = 0; yer < n; yer++) {
         const kim = cember[yer], kime = cember[(yer + uzaklik) % n];
         if (kim === dedektif || kim === saklaban) continue;
